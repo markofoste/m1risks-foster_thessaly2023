@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+# Pycharm settings
+.idea/
+# Jupyter
+.ipynb_checkpoints/
+# Python cache
+__pycache__/
+# Big or private files
+data/
+*.tif
+.env

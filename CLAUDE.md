@@ -1,0 +1,5 @@
+- I am a beginner in Python. Explain each step.
+- Work on ONE phase at a time. Ask me before moving to the next phase.
+- Never invent data sources, URLs or numbers. Give the URL of every source you use.
+- Prefer short functions with a docstring.
+- After each task: stop and summarise.
