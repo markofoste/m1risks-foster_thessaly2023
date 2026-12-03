@@ -1,7 +1,7 @@
 # Storm Daniel in the Thessaly plain (2023)
 
 ## My question
-Which land-cover types on the Thessaly plain stayed flooded longest after Storm Daniel, based on a Sentinel-1 time series (September–November 2023) and ESA WorldCover?
+Which land-cover types on the Thessaly plain stayed flooded longest after Storm Daniel, based on a Sentinel-1 time series (September–December 2023) and ESA WorldCover?
 
 ## Hypothesis
 Cropland in the low-lying area around the former Lake Karla stayed flooded longest, because it is flat and the water had nowhere to drain.
