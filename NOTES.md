@@ -18,6 +18,10 @@
 - Speckle smoothing: 50 m radius (chosen by Claude Code, not from a source).
 - Flooded area: 131.8 km2 on 13 September, 95.9 km2 on 30 December.
 - Flooded days: pixels flooded at least once were flooded 70.8 days on average, 109 days at most. Longest near the Karla reservoir.
+- Phase 5 (03_results.ipynb): flooded days per ESA WorldCover class, 20 m scale. Classes with less than 1 km2 flooded treated as weak (min 1 km2 chosen by Claude Code).
+- Result: Cropland stayed flooded longest among classes with real flooded area: 127.2 km2 flooded (16.1% of cropland), mean 73.8 days, median 86 days. Grassland 15.8 km2, mean 56.3 days. Tree cover 2.3 km2, mean 19.5 days. Built-up 1.2 km2, mean 58.1 days.
+- Herbaceous wetland has the highest mean (80.3 days) but only 0.6 km2 flooded, too small to trust.
+- Hypothesis (cropland near Karla stayed flooded longest) is supported.
 
 ## Limitations to write in section 6
 - Study area is a HydroSHEDS watershed, not an official Karla basin boundary.
@@ -28,6 +32,8 @@
 - One image every 12 days on the chosen track, so flooded days are counted in steps of about 12 days.
 - 25 September image shows only 74.6 km2 flooded, much less than the dates around it. Probably wind roughening the water (looks brighter on radar), not real drying.
 - 50 m smoothing and the 50% JRC cut-off were chosen, not taken from a source.
+- Medians bunch around 85-86 days because days are counted in 12-day steps.
+- About 3.8 km2 labelled "Permanent water bodies" by WorldCover sits on the reservoir edge, outside the JRC mask.
 
 ## AI log notes for section 7
 - Used Claude to frame the project (exercise A chat), choose data and plan the steps.
