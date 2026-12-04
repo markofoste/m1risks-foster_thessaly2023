@@ -22,6 +22,13 @@
 - Result: Cropland stayed flooded longest among classes with real flooded area: 127.2 km2 flooded (16.1% of cropland), mean 73.8 days, median 86 days. Grassland 15.8 km2, mean 56.3 days. Tree cover 2.3 km2, mean 19.5 days. Built-up 1.2 km2, mean 58.1 days.
 - Herbaceous wetland has the highest mean (80.3 days) but only 0.6 km2 flooded, too small to trust.
 - Hypothesis (cropland near Karla stayed flooded longest) is supported.
+- Phase 6 (04_validation.ipynb): threshold moved 2 dB each way (-19.39 and -15.39 dB), as in course slide S06_B slide 13.
+- Histogram 13 September: two peaks. Water around -24 dB, land around -12 dB. Otsu (-17.39 dB) sits in the dip between them.
+- Flooded area 13 September: 119.0 / 131.8 / 182.6 km2 at -19.39 / -17.39 / -15.39 dB (-10% / +39%). 30 December: 90.0 / 95.9 / 121.9 km2.
+- Asymmetric: -19.39 sits at the bottom of the dip, so a stricter cut loses little. -15.39 cuts into the land peak, so a looser cut adds many land pixels.
+- Cropland stays the longest-flooded land class at all three thresholds. At -15.39 dB only WorldCover "Permanent water bodies" (4.4 km2, reservoir edge) ranks above it.
+- Smoothing check: 25 m radius instead of 50 m gives 140.8 vs 131.8 km2 on 13 September (+6.8%) and 99.6 vs 95.9 km2 on 30 December (+3.9%). Kept 50 m radius (about 100 m across): small effect, flood covers large flat fields, results counted at 20 m.
+- There is a Sentinel-1 image on 18 December 2023, the same day as the EMSN184 map.
 
 ## Limitations to write in section 6
 - Study area is a HydroSHEDS watershed, not an official Karla basin boundary.
@@ -34,6 +41,9 @@
 - 50 m smoothing and the 50% JRC cut-off were chosen, not taken from a source.
 - Medians bunch around 85-86 days because days are counted in 12-day steps.
 - About 3.8 km2 labelled "Permanent water bodies" by WorldCover sits on the reservoir edge, outside the JRC mask.
+- Flooded area depends on the threshold (+39% with a 2 dB looser cut), so areas are an order of magnitude, not a measurement.
+- The 50 m radius filter removes flooded features narrower than about 100 m (channels, roads).
+- In 02, the notebook text says "50 m circle" but the code uses a 50 m radius (about 100 m across). Fix the wording in the final notebook.
 
 ## AI log notes for section 7
 - Used Claude to frame the project (exercise A chat), choose data and plan the steps.
@@ -42,3 +52,5 @@
 - Checked Claude's dataset claims on the Earth Engine pages: Sentinel-1 GRD and WorldCover v200 links were real and the facts matched.
 - Setup problem: Python SSL certificate error on Mac blocked the Earth Engine login. Fixed by running "Install Certificates.command" for Python 3.14.
 - Claude Code (in PyCharm) wrote and ran 02_flood_maps.ipynb in about 3 minutes. It flagged itself that two values (50 m smoothing, 50% JRC) were its own choice, and that 25 September looks like an image problem. I checked both maps by eye.
+- Asked Claude Code (read only) what speckle filter 02 uses. It found a 50 m radius, not a 50 m wide circle as the text said. I decided to test it instead of changing it.
+- Claude Code built and ran 04_validation.ipynb (thresholds +/-2 dB, 25 m smoothing check, 18 December map). It checked the scale bar itself (50 m per pixel). I checked the histogram peaks by eye and that 02, 03 and NOTES.md were not changed (git status).
