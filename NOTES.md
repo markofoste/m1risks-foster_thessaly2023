@@ -29,6 +29,11 @@
 - Cropland stays the longest-flooded land class at all three thresholds. At -15.39 dB only WorldCover "Permanent water bodies" (4.4 km2, reservoir edge) ranks above it.
 - Smoothing check: 25 m radius instead of 50 m gives 140.8 vs 131.8 km2 on 13 September (+6.8%) and 99.6 vs 95.9 km2 on 30 December (+3.9%). Kept 50 m radius (about 100 m across): small effect, flood covers large flat fields, results counted at 20 m.
 - There is a Sentinel-1 image on 18 December 2023, the same day as the EMSN184 map.
+- EMSN184 check: Copernicus EMS Risk and Recovery Mapping, P04 Flood Delineation 18/12/2023, AOI01 Karla Lake (500 km2, report p.6). Map PDF: https://mapping.emergency.copernicus.eu/download/EMSN184/EMSN184_01KarlaLake_P040FLDEL01_00OVERVIEW_v1.pdf . Report: https://civilprotection.gov.gr/sites/default/files/2024-01/EMSN184_Technical_Report_v01.pdf
+- EMSN184 input: Sentinel-1A, 18/12/2023 04:31 UTC (report p.10 and p.12). Same day and same satellite as our 18 December image, so very likely the same image. This checks our method, not our data.
+- EMSN184 flooded area 18/12/2023: 9815.4 ha = 98.2 km2 in their 500 km2 AOI (report p.17, Table 4-1). Ours: 101.2 km2 in our 1542 km2 study area. Different areas, so an order-of-magnitude check: about 3% apart.
+- By eye: same flooded band from about Agia down to Karla reservoir, same patch east of the reservoir, same dry island in the middle. Both leave out the reservoir. Ours has small scattered specks in the north of the study area that EMSN does not show.
+- EMSN184 map made by a semi-automatic approach, thematic accuracy 97.5% (map PDF, Map Information box).
 
 ## Limitations to write in section 6
 - Study area is a HydroSHEDS watershed, not an official Karla basin boundary.
@@ -44,6 +49,8 @@
 - Flooded area depends on the threshold (+39% with a 2 dB looser cut), so areas are an order of magnitude, not a measurement.
 - The 50 m radius filter removes flooded features narrower than about 100 m (channels, roads).
 - In 02, the notebook text says "50 m circle" but the code uses a 50 m radius (about 100 m across). Fix the wording in the final notebook.
+- EMSN184 used the same Sentinel-1A image date, so it is not fully independent data. It checks the method, not the satellite data.
+- EMSN184 compared by eye and by total area only. Their AOI (500 km2) is smaller than our study area (1542 km2).
 
 ## AI log notes for section 7
 - Used Claude to frame the project (exercise A chat), choose data and plan the steps.
