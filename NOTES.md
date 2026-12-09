@@ -48,15 +48,25 @@
 - One image every 12 days on the chosen track, so flooded days are counted in steps of about 12 days.
 - 25 September image shows only 74.6 km2 flooded, much less than the dates around it. Probably wind roughening the water (looks brighter on radar), not real drying.
 - 50 m smoothing and the 50% JRC cut-off were chosen, not taken from a source.
-- Medians bunch around 85-86 days because days are counted in 12-day steps.
+- Medians bunch at 85-86 days because of the 25 September gap: 86 = flooded on every date except 25 September, 85 = flooded from 7 October on (found by the AI audit).
 - About 3.8 km2 labelled "Permanent water bodies" by WorldCover sits on the reservoir edge, outside the JRC mask.
 - Flooded area depends on the threshold (+39% with a 2 dB looser cut), so areas are an order of magnitude, not a measurement.
 - The 50 m radius filter removes flooded features narrower than about 100 m (channels, roads).
-- In 02, the notebook text says "50 m circle" but the code uses a 50 m radius (about 100 m across). Fix the wording in the final notebook.
+- In 02, the notebook text says "50 m circle" but the code uses a 50 m radius (about 100 m across). Fixed: the final notebook says "50 m radius median (about 100 m across)" everywhere.
 - EMSN184 used the same Sentinel-1A image date, so it is not fully independent data. It checks the method, not the satellite data.
 - EMSN184 compared by eye and by total area only. Their AOI (500 km2) is smaller than our study area (1542 km2).
 - Built-up: double bounce keeps flooded streets bright, so built-up flooding (1.2 km2 detected) is likely underestimated. Does not change the answer: the flood is mostly on cropland (127.2 km2).
 - One fixed threshold can miss water on windy dates (25 September).
+- 25 September has no water peak (own Otsu -12.30 dB). It splits long floods in two: a pixel flooded on all other dates gets 86 days instead of 109. Tested in section 6.7.
+- Result of 6.7 (without 25 September): ranking unchanged (Cropland > Permanent water bodies > Built-up > Grassland > Tree cover). Cropland 127.2 -> 126.5 km2, mean 73.8 -> 80.1 days, median 86 -> 109 days. So the main durations are too short, but the answer holds.
+- Minimum durations: 56.3 km2 reach the 109-day maximum, and 95.9 km2 (63% of the 151.5 km2 flooded at least once) is still flooded on 30 December.
+- Water parts table: about 14 km2 on the reservoir edge is not counted because the JRC layer is only partly valid there (partial mask). Counting it in full changes new flood water by at most 0.15 km2.
+- Wind on 25 September (2.5 m/s) was the highest of the 10 dates, but 6 December had 2.1 m/s with no drop, so wind only partly explains it.
+- Durations are minimums: counting starts on 13 September (the flood started earlier) and ends on 30 December, when 95.9 km2 is still flooded. 109 days is the ceiling.
+- "Darker than August" removes very little (0.5 km2 on 13 September), so the method is mainly one threshold.
+- Cropland is first only among classes with at least 1 km2 flooded (cut-off chosen by Claude Code). Herbaceous wetland has 80.3 days but on 0.6 km2.
+- Tree cover and shrubland: median 2 days, mostly isolated one-date detections (noise, partly radar shadow on slopes).
+- EMSN184 area comparison mixes two different areas (500 vs 1542 km2), so it is not an accuracy measure.
 
 ## AI log notes for section 7
 - Used Claude to frame the project (exercise A chat), choose data and plan the steps.
@@ -69,3 +79,4 @@
 - Claude Code built and ran 04_validation.ipynb (thresholds +/-2 dB, 25 m smoothing check, 18 December map). It checked the scale bar itself (50 m per pixel). I checked the histogram peaks by eye and that 02, 03 and NOTES.md were not changed (git status).
 - AI error caught: notebook text said "50 m circle" but the code used a 50 m radius (about 100 m across). Found by asking Claude Code to read the code, then tested 25 m.
 - Claude Code built the final notebook FOSTER_Marko_Project.ipynb by merging 01 to 04, made the final figures and drafted the figure captions. I check and rewrite the captions and write all section text myself.
+- AI audit (Claude Code as strict reviewer, read only): found that the 25 September image splits flood durations, that the water parts table did not add up, and that some values were typed in the code instead of read from the config. I tested the 25 September effect in section 6.7 and had the table and values fixed.
