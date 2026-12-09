@@ -8,7 +8,7 @@
 - Data: Sentinel-1 GRD (COPERNICUS/S1_GRD), VV band; ESA WorldCover v200 (2021); JRC Global Surface Water to mask permanent water (Karla reservoir).
 - Independent check: Copernicus EMS map EMSN184 (still flooded near Lake Karla on 18 December 2023).
 - Tools: Python in PyCharm, Google Earth Engine (project thessaly-flood, noncommercial Community tier), GitHub.
-- Scope kept simple to fit time: one orbit track, one threshold for all dates, WorldCover only (no CORINE), EMSN184 compared by eye, threshold tested at +/-1 dB.
+- Scope kept simple to fit time: one orbit track, one threshold for all dates, WorldCover only (no CORINE), EMSN184 compared by eye, threshold tested at +/-2 dB.
 - Sentinel-1 availability (Aug-Dec 2023): 52 images from 4 tracks (ASC 102, ASC 175, DESC 7, DESC 80).
 - Chosen track: DESCENDING orbit 7. Full coverage of the study area (1.00), 3 images before and 10 after the storm, 12 days between images.
 - Not combining tracks (would give about 6 days between images, but different viewing angles). Kept one track to keep the method simple.
@@ -34,6 +34,10 @@
 - EMSN184 flooded area 18/12/2023: 9815.4 ha = 98.2 km2 in their 500 km2 AOI (report p.17, Table 4-1). Ours: 101.2 km2 in our 1542 km2 study area. Different areas, so an order-of-magnitude check: about 3% apart.
 - By eye: same flooded band from about Agia down to Karla reservoir, same patch east of the reservoir, same dry island in the middle. Both leave out the reservoir. Ours has small scattered specks in the north of the study area that EMSN does not show.
 - EMSN184 map made by a semi-automatic approach, thematic accuracy 97.5% (map PDF, Map Information box).
+- One threshold for all 10 dates: the rule stays the same, so changes in flooded area come from the water, not a moving cut. Checked with Otsu per date in the final notebook.
+- August image is not thresholded: only a dry reference (a pixel must be darker than in August). Water already there (reservoir) removed with JRC instead.
+- Otsu instead of a published threshold: from my own image and repeatable. Checked by eye that it sits in the dip (course S06_A slide 20).
+- 50 m radius median: first chosen by Claude Code. Kept after testing 25 m (+4 to +7% area).
 
 ## Limitations to write in section 6
 - Study area is a HydroSHEDS watershed, not an official Karla basin boundary.
@@ -51,6 +55,8 @@
 - In 02, the notebook text says "50 m circle" but the code uses a 50 m radius (about 100 m across). Fix the wording in the final notebook.
 - EMSN184 used the same Sentinel-1A image date, so it is not fully independent data. It checks the method, not the satellite data.
 - EMSN184 compared by eye and by total area only. Their AOI (500 km2) is smaller than our study area (1542 km2).
+- Built-up: double bounce keeps flooded streets bright, so built-up flooding (1.2 km2 detected) is likely underestimated. Does not change the answer: the flood is mostly on cropland (127.2 km2).
+- One fixed threshold can miss water on windy dates (25 September).
 
 ## AI log notes for section 7
 - Used Claude to frame the project (exercise A chat), choose data and plan the steps.
@@ -61,3 +67,5 @@
 - Claude Code (in PyCharm) wrote and ran 02_flood_maps.ipynb in about 3 minutes. It flagged itself that two values (50 m smoothing, 50% JRC) were its own choice, and that 25 September looks like an image problem. I checked both maps by eye.
 - Asked Claude Code (read only) what speckle filter 02 uses. It found a 50 m radius, not a 50 m wide circle as the text said. I decided to test it instead of changing it.
 - Claude Code built and ran 04_validation.ipynb (thresholds +/-2 dB, 25 m smoothing check, 18 December map). It checked the scale bar itself (50 m per pixel). I checked the histogram peaks by eye and that 02, 03 and NOTES.md were not changed (git status).
+- AI error caught: notebook text said "50 m circle" but the code used a 50 m radius (about 100 m across). Found by asking Claude Code to read the code, then tested 25 m.
+- Claude Code built the final notebook FOSTER_Marko_Project.ipynb by merging 01 to 04, made the final figures and drafted the figure captions. I check and rewrite the captions and write all section text myself.
