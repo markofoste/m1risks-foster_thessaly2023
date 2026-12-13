@@ -61,7 +61,7 @@
 - Result of 6.7 (without 25 September): ranking unchanged (Cropland > Permanent water bodies > Built-up > Grassland > Tree cover). Cropland 127.2 -> 126.5 km2, mean 73.8 -> 80.1 days, median 86 -> 109 days. So the main durations are too short, but the answer holds.
 - Minimum durations: 56.3 km2 reach the 109-day maximum, and 95.9 km2 (63% of the 151.5 km2 flooded at least once) is still flooded on 30 December.
 - Water parts table: about 14 km2 on the reservoir edge is not counted because the JRC layer is only partly valid there (partial mask). Counting it in full changes new flood water by at most 0.15 km2.
-- Wind on 25 September (2.5 m/s) was the highest of the 10 dates, but 6 December had 2.1 m/s with no drop, so wind only partly explains it.
+- Wind on 25 September (2.5 m/s) was the highest of the 10 dates. 6 December was second (2.1 m/s) and also shows a small dip (94.0 km2 vs 102.8 and 101.2 around it), so the pattern is consistent with wind (the audit's "no drop" was wrong).
 - Durations are minimums: counting starts on 13 September (the flood started earlier) and ends on 30 December, when 95.9 km2 is still flooded. 109 days is the ceiling.
 - "Darker than August" removes very little (0.5 km2 on 13 September), so the method is mainly one threshold.
 - Cropland is first only among classes with at least 1 km2 flooded (cut-off chosen by Claude Code). Herbaceous wetland has 80.3 days but on 0.6 km2.
@@ -78,5 +78,6 @@
 - Asked Claude Code (read only) what speckle filter 02 uses. It found a 50 m radius, not a 50 m wide circle as the text said. I decided to test it instead of changing it.
 - Claude Code built and ran 04_validation.ipynb (thresholds +/-2 dB, 25 m smoothing check, 18 December map). It checked the scale bar itself (50 m per pixel). I checked the histogram peaks by eye and that 02, 03 and NOTES.md were not changed (git status).
 - AI error caught: notebook text said "50 m circle" but the code used a 50 m radius (about 100 m across). Found by asking Claude Code to read the code, then tested 25 m.
-- Claude Code built the final notebook FOSTER_Marko_Project.ipynb by merging 01 to 04, made the final figures and drafted the figure captions. I check and rewrite the captions and write all section text myself.
+- Claude Code built the final notebook FOSTER_Marko_Project.ipynb by merging 01 to 04, made the final figures and drafted the figure captions, and left the text sections for me to write. Claude (chat) turned my notes, decisions and results into report-style text for those sections; I reviewed every section against my results and sources and corrected it where needed.
 - AI audit (Claude Code as strict reviewer, read only): found that the 25 September image splits flood durations, that the water parts table did not add up, and that some values were typed in the code instead of read from the config. I tested the 25 September effect in section 6.7 and had the table and values fixed.
+- Claude Code followed a project rules file (CLAUDE.md, same rules as the course template in .github/copilot-instructions.md): beginner explanations, one phase at a time, never invent sources or numbers, stop and summarise after each task.

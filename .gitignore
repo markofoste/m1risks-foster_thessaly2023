@@ -11,3 +11,4 @@ data/
 *.tif
 .env
 .mcp.json
+.idea/
